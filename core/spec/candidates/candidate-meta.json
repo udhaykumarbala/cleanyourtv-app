@@ -47,6 +47,81 @@
       },
       "packages": {}
     },
+    "haier-android-tv-generic": {
+      "match": {
+        "models": [
+          "Haier Android TV",
+          "LE32K6600GA",
+          "LE43K6600UG",
+          "LE50K6600UG",
+          "LE55K6600UG",
+          "H43K800UX",
+          "HR9216EU"
+        ],
+        "devices": [
+          "haier_tv"
+        ],
+        "brand": "Haier",
+        "sdkMin": 30,
+        "sdkMax": 30,
+        "fingerprintPrefix": null
+      },
+      "platform": "ANDROID_TV",
+      "stockLaunchers": [
+        "com.google.android.tvlauncher"
+      ],
+      "liveTv": "com.mediatek.wwtv.tvcenter",
+      "setupWraith": null,
+      "quirks": [],
+      "neverDisable": [
+        "com.mediatek.wwtv.tvcenter",
+        "com.mediatek.tvinput",
+        "com.mediatek.tv.service",
+        "com.mediatek.autopair",
+        "com.haier.tv.settings",
+        "com.haier.appmanager.dispatcher"
+      ],
+      "suggestedDock": [],
+      "tested": {
+        "by": "candidate, issue #haier",
+        "firmware": null,
+        "daysLivedWith": null,
+        "rebootTested": false,
+        "candidate": true
+      },
+      "groups": {
+        "Content recognition and retail demo": {
+          "category": "tracking",
+          "ask": false
+        },
+        "Haier telemetry, manuals, and promo apps": {
+          "category": "brand",
+          "ask": false
+        },
+        "Stock-home recommendation rows and partner auto-install": {
+          "category": "ads",
+          "ask": false
+        }
+      },
+      "packages": {
+        "com.haier.apps": {
+          "category": "ads",
+          "ask": false
+        },
+        "com.haier.emanual": {
+          "category": "preloads",
+          "ask": false
+        },
+        "com.google.android.feedback": {
+          "category": "tracking",
+          "ask": false
+        },
+        "com.google.android.partnersetup": {
+          "category": "tracking",
+          "ask": false
+        }
+      }
+    },
     "haier-android-tv-nippori": {
       "match": {
         "models": [
@@ -283,6 +358,88 @@
         }
       },
       "packages": {}
+    },
+    "onida-android-tv": {
+      "match": {
+        "models": [
+          "Onida Android TV",
+          "43UIC",
+          "50UIC",
+          "55UIC",
+          "32HIF",
+          "43FIF"
+        ],
+        "devices": [
+          "onida_tv"
+        ],
+        "brand": "Onida",
+        "sdkMin": 30,
+        "sdkMax": 30,
+        "fingerprintPrefix": null
+      },
+      "platform": "ANDROID_TV",
+      "stockLaunchers": [
+        "com.google.android.tvlauncher"
+      ],
+      "liveTv": "com.mediatek.wwtv.tvcenter",
+      "setupWraith": null,
+      "quirks": [],
+      "neverDisable": [
+        "com.mediatek.wwtv.tvcenter",
+        "com.mediatek.tvinput",
+        "com.mediatek.tv.service",
+        "com.mediatek.autopair",
+        "com.cvte.tv.media",
+        "com.cvte.tv.player"
+      ],
+      "suggestedDock": [],
+      "tested": {
+        "by": "candidate, issue #onida",
+        "firmware": null,
+        "daysLivedWith": null,
+        "rebootTested": false,
+        "candidate": true
+      },
+      "groups": {
+        "Content recognition and retail demo": {
+          "category": "tracking",
+          "ask": false
+        },
+        "CVTE and partner bloat": {
+          "category": "preloads",
+          "ask": false
+        },
+        "Stock-home recommendation rows and partner telemetry": {
+          "category": "ads",
+          "ask": false
+        }
+      },
+      "packages": {
+        "com.apps.eshow": {
+          "category": "demo",
+          "ask": false
+        },
+        "com.apps.esticker": {
+          "category": "demo",
+          "ask": false
+        },
+        "com.apps.esticker3": {
+          "category": "demo",
+          "ask": false
+        },
+        "com.google.android.feedback": {
+          "category": "tracking",
+          "ask": false
+        },
+        "com.google.android.partnersetup": {
+          "category": "tracking",
+          "ask": false
+        },
+        "com.android.tv.feedbackconsent": {
+          "category": "tracking",
+          "ask": false
+        }
+      }
     }
   }
 }

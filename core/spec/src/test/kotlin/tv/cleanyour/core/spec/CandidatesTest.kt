@@ -23,7 +23,7 @@ class CandidatesTest {
     private val candidateDir = File(Fixtures.repoRoot, "core/spec/candidates")
     private val candidateMeta = File(candidateDir, "candidate-meta.json")
     private val ids = listOf(
-        "aurzen-boomair", "haier-android-tv-nippori", "sharp-aquos-tve19a", "smarttech-apollo-premium4k", "xiaomi-mitv4i-magnolia",
+        "aurzen-boomair", "haier-android-tv-generic", "haier-android-tv-nippori", "onida-android-tv", "sharp-aquos-tve19a", "smarttech-apollo-premium4k", "xiaomi-mitv4i-magnolia",
     )
 
     private fun without() = ProfileConverter.convert(examples, meta, "b06ab21", unconverted)
@@ -144,5 +144,43 @@ class CandidatesTest {
             }
         }
         assertEquals(emptyList(), offenders)
+    }
+
+    @Test fun onidaAndroidTvResolvesInReleaseAndCandidateModes() = runBlocking {
+        val (bundle, problems) = with()
+        assertEquals(emptyList(), problems)
+        val source = BundledProfileSource(bundle) { it == "onida-android-tv" }
+
+        val onida30 = facts("Onida", "43UIC", "onida_tv", 30)
+        val exact = source.resolve(onida30)
+        assertIs<ProfileResolution.Exact>(exact)
+        assertEquals("onida-android-tv", exact.profile.id)
+
+        // Release / non-candidate fallback (e.g. different SDK or MIRC manufacturer) gets Onida BrandSureSet
+        val releaseSource = BundledProfileSource(without().first)
+        val onidaRelease = releaseSource.resolve(onida30)
+        assertIs<ProfileResolution.BrandSureSet>(onidaRelease)
+        assertEquals("Onida", onidaRelease.brand)
+        assertTrue(onidaRelease.sureSet.isNotEmpty())
+
+        val mircSet = releaseSource.resolve(facts("MIRC", "Onida TV", "cvte_tv", 31))
+        assertIs<ProfileResolution.BrandSureSet>(mircSet)
+        assertEquals("Onida", mircSet.brand)
+    }
+
+    @Test fun haierAndroidTvAliasAndCandidateResolve() = runBlocking {
+        val (bundle, problems) = with()
+        assertEquals(emptyList(), problems)
+        val source = BundledProfileSource(bundle) { it == "haier-android-tv-generic" }
+
+        val haier30 = facts("Haier", "LE43K6600UG", "haier_tv", 30)
+        val exact = source.resolve(haier30)
+        assertIs<ProfileResolution.Exact>(exact)
+        assertEquals("haier-android-tv-generic", exact.profile.id)
+
+        val releaseSource = BundledProfileSource(without().first)
+        val haierTvAlias = releaseSource.resolve(facts("HaierTV", "LE55K6600UG", "haier_tv", 31))
+        assertIs<ProfileResolution.BrandSureSet>(haierTvAlias)
+        assertEquals("Haier", haierTvAlias.brand)
     }
 }

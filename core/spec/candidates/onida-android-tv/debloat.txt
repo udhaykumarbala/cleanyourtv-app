@@ -1,0 +1,27 @@
+# Onida Android TV (MIRC Electronics / CVTE MediaTek board), Android TV 11 (API 30).
+# Everything is DISABLED, not uninstalled. Comment out any line you want to keep.
+#
+# Stock launcher: com.google.android.tvlauncher (.MainActivity). Not in this list.
+# Live TV: com.mediatek.wwtv.tvcenter.
+#
+# KEEP: com.mediatek.autopair (Bluetooth remote pairing), com.mediatek.wwtv.tvcenter,
+# com.mediatek.tvinput, com.mediatek.tv.service, com.cvte.tv.media, com.cvte.tv.player,
+# com.google.android.katniss (Assistant), com.google.android.apps.mediashell (Chromecast),
+# com.google.android.tv.remote.service (phone remote), com.google.android.marvin.talkback.
+
+# Content recognition and retail demo
+tv.anoki.acr.controller                          # Anoki ACR
+com.apps.eshow                                   # E-SHOW retail demo
+com.apps.esticker                                # Retail e-sticker
+com.apps.esticker3                               # Store demo sticker overlay
+
+# CVTE and partner bloat
+com.cvte.tv.appstore                             # CVTE app store
+com.cvte.tvclean                                 # CVTE memory cleaner
+com.cvte.startpartnertv                          # Partner TV app
+
+# Stock-home recommendation rows and partner telemetry
+com.google.android.tvrecommendations             # recommendation and ad rows
+com.google.android.feedback
+com.google.android.partnersetup
+com.android.tv.feedbackconsent
