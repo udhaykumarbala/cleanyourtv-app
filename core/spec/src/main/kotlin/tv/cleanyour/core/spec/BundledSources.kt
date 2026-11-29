@@ -53,14 +53,22 @@ class BundledProfileSource(private val bundle: ProfileBundle = bundled, private 
     fun resolveNow(facts: DeviceFacts, tryCandidate: Boolean = false, home: HomeResolution? = null, packages: Map<PackageName, PackageState>? = null): ProfileResolution {
         val exact = (best(facts, candidates = false) ?: if (tryCandidate) best(facts, candidates = true) else null)?.takeIf { HomeFit.fits(it, home, packages) }
         if (exact != null) return ProfileResolution.Exact(exact)
-        val sure = bundle.sureSets.firstOrNull { it.brand.equals(facts.brand, ignoreCase = true) || it.brand.equals(facts.manufacturer, ignoreCase = true) }
+        val sure = bundle.sureSets.firstOrNull {
+            it.brand.equals(facts.brand, ignoreCase = true) ||
+                it.brand.equals(facts.manufacturer, ignoreCase = true) ||
+                (it.brand.equals("Haier", ignoreCase = true) && isHaierBrand(facts))
+        }
         if (sure != null) return ProfileResolution.BrandSureSet(sure.brand, sure.groups, sure.stockLaunchers)
         if (isOnidaBrand(facts)) return ProfileResolution.BrandSureSet("Onida", ONIDA_SURE_GROUPS, KnownLaunchers.generic)
         return ProfileResolution.None(KnownLaunchers.generic)
     }
 
     companion object {
+        private val HAIER_ALIASES = setOf("haier", "haiertv", "haier electronics")
         private val ONIDA_ALIASES = setOf("onida", "mirc", "mirc electronics")
+
+        private fun isHaierBrand(facts: DeviceFacts): Boolean =
+            facts.brand.trim().lowercase() in HAIER_ALIASES || facts.manufacturer.trim().lowercase() in HAIER_ALIASES
 
         private fun isOnidaBrand(facts: DeviceFacts): Boolean =
             facts.brand.trim().lowercase() in ONIDA_ALIASES || facts.manufacturer.trim().lowercase() in ONIDA_ALIASES

@@ -1,0 +1,26 @@
+# Haier Android TV (K6600 / K800 / S80 / HR9216EU / MediaTek-CVTE boards), Android TV 11 (API 30).
+# Everything is DISABLED, not uninstalled. Comment out any line you want to keep.
+#
+# Stock launcher: com.google.android.tvlauncher (.MainActivity). Not in this list.
+# Live TV: com.mediatek.wwtv.tvcenter.
+#
+# KEEP: com.mediatek.autopair (Bluetooth remote pairing), com.mediatek.wwtv.tvcenter,
+# com.mediatek.tvinput, com.mediatek.tv.service, com.haier.tv.settings,
+# com.haier.appmanager.dispatcher, com.google.android.katniss (Assistant),
+# com.google.android.apps.mediashell (Chromecast), com.google.android.tv.remote.service.
+
+# Content recognition and retail demo
+tv.anoki.acr.controller                          # Anoki ACR
+
+# Haier telemetry, manuals, and promo apps
+com.haier.apps                                   # HaierApps promo
+com.haier.tvhousekeeper                          # Haier TV Housekeeper cleaner
+com.haier.emanual                                # Haier e-manual
+com.haier.oemmanualtest                          # Haier OEM manual test
+com.haier.oemtabprovider                         # Haier OEM tab provider
+
+# Stock-home recommendation rows and partner auto-install
+com.google.android.tvrecommendations             # recommendation and ad rows
+com.google.android.feedback
+com.google.android.partnersetup
+android.autoinstalls.config.haier.hanyang        # Haier auto-install stub
