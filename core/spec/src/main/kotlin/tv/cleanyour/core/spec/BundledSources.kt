@@ -2,7 +2,10 @@ package tv.cleanyour.core.spec
 
 import tv.cleanyour.core.model.BlobRef
 import tv.cleanyour.core.model.DeviceFacts
+import tv.cleanyour.core.model.GroupDefault
 import tv.cleanyour.core.model.HomeResolution
+import tv.cleanyour.core.model.PackageEntry
+import tv.cleanyour.core.model.PackageGroup
 import tv.cleanyour.core.model.PackageName
 import tv.cleanyour.core.model.PackageState
 import tv.cleanyour.core.model.Profile
@@ -52,10 +55,37 @@ class BundledProfileSource(private val bundle: ProfileBundle = bundled, private 
         if (exact != null) return ProfileResolution.Exact(exact)
         val sure = bundle.sureSets.firstOrNull { it.brand.equals(facts.brand, ignoreCase = true) || it.brand.equals(facts.manufacturer, ignoreCase = true) }
         if (sure != null) return ProfileResolution.BrandSureSet(sure.brand, sure.groups, sure.stockLaunchers)
+        if (isOnidaBrand(facts)) return ProfileResolution.BrandSureSet("Onida", ONIDA_SURE_GROUPS, KnownLaunchers.generic)
         return ProfileResolution.None(KnownLaunchers.generic)
     }
 
     companion object {
+        private val ONIDA_ALIASES = setOf("onida", "mirc", "mirc electronics")
+
+        private fun isOnidaBrand(facts: DeviceFacts): Boolean =
+            facts.brand.trim().lowercase() in ONIDA_ALIASES || facts.manufacturer.trim().lowercase() in ONIDA_ALIASES
+
+        private val ONIDA_SURE_GROUPS: List<PackageGroup> = listOf(
+            PackageGroup("ads", "Home recommendations", GroupDefault.DISABLE, listOf(
+                PackageEntry(PackageName("com.google.android.tvrecommendations"), "recommendation and ad rows"),
+            )),
+            PackageGroup("tracking", "Telemetry and ACR", GroupDefault.DISABLE, listOf(
+                PackageEntry(PackageName("com.android.tv.feedbackconsent"), null),
+                PackageEntry(PackageName("com.google.android.feedback"), null),
+                PackageEntry(PackageName("com.google.android.partnersetup"), null),
+                PackageEntry(PackageName("tv.anoki.acr.controller"), "Anoki ACR"),
+            )),
+            PackageGroup("preloads", "CVTE and partner apps", GroupDefault.DISABLE, listOf(
+                PackageEntry(PackageName("com.cvte.startpartnertv"), "Partner TV app"),
+                PackageEntry(PackageName("com.cvte.tv.appstore"), "CVTE app store"),
+                PackageEntry(PackageName("com.cvte.tvclean"), "CVTE memory cleaner"),
+            )),
+            PackageGroup("demo", "Retail demo", GroupDefault.DISABLE, listOf(
+                PackageEntry(PackageName("com.apps.eshow"), "E-SHOW demo"),
+                PackageEntry(PackageName("com.apps.esticker"), "Retail e-sticker"),
+                PackageEntry(PackageName("com.apps.esticker3"), "Store sticker"),
+            )),
+        )
         val bundled: ProfileBundle by lazy {
             val bytes = resourceBytes(ProfileBundleJson.RESOURCE) ?: error("profiles.json missing from the :core:spec resources")
             ProfileBundleJson.decode(bytes.decodeToString())
