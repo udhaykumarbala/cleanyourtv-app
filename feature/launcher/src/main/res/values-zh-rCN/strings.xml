@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Clean Your TV, Simplified Chinese (zh-rCN).
+  Translated by tangyuan88 (localization resource) and updated for current main.
+  Placeholders and ICU MessageFormat are preserved.
+-->
+<resources>
+
+    <string name="action_back">返回</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_done">完成</string>
+    <string name="action_undo">撤销</string>
+    <string name="gate_title">确认是你本人</string>
+    <string name="gate_subtitle">在我们更改 {tv} 上的任何内容之前</string>
+    <string name="gate_negative">取消</string>
+    <string name="gate_failed">我们无法确认是你本人，因此未做任何更改。</string>
+    <string name="home_title">主屏幕</string>
+    <string name="home_row_dock">停靠栏</string>
+    <string name="home_row_dock_rows">{names}，下方还有 {count, plural, other {# 个应用}}</string>
+    <string name="home_row_look">外观</string>
+    <string name="home_tcl_remote_keys">在 TCL Google TV 上，遥控器的“设置”（齿轮）、Netflix 和 YouTube 按键在新主屏幕上无效。要让它们恢复，请选择“使用电视自带的主屏幕”。</string>
+    <string name="home_google_tv_settings_key">在 Google TV 上，遥控器的“设置”（齿轮）按钮会打开 Google TV 自带的设置面板，在许多电视上，该面板还包含你正在观看的输入的图像和声音设置。使用新主屏幕后，它可能无法正常工作。要恢复它，请选择“使用电视自带的主屏幕”。</string>
+    <string name="home_row_stock">使用电视自带的主屏幕</string>
+    <string name="home_row_stock_note">恢复电视自带的主屏幕。我们的主屏幕仍会保留安装，因此你可以随时切换回来。</string>
+    <string name="home_drift_banner">电视上的主屏幕设置与你设置之后发生了变化。</string>
+    <string name="home_drift_restore">恢复我的设置</string>
+    <string name="home_applying">正在更新电视上的主屏幕…</string>
+    <string name="home_snackbar_done">完成。</string>
+    <string name="home_not_on_tv_lead">{tv} 保留自己的主屏幕。停靠栏和外观属于新主屏幕，而这台电视上没有它。</string>
+    <string name="home_not_on_tv_refuses">{brand} 只允许使用自己的主屏幕，所以设置时没有添加我们的。清理效果不受影响。</string>
+    <string name="home_not_on_tv_old_android">新主屏幕需要 Android 8 或更高版本，所以设置时没有添加它。清理效果不受影响。</string>
+    <string name="home_not_on_tv_unknown_home">我们还不够了解这台电视自带的主屏幕，无法安全替换，所以设置时没有改动它。</string>
+    <string name="home_not_on_tv_wizard_wifi">这台电视的 Wi-Fi 是由设置向导保存的。新主屏幕需要关闭向导，那样会丢失 Wi-Fi；若向导保持开启，电视可能会崩溃。因此设置时没有改动主屏幕。</string>
+    <string name="home_not_on_tv_wizard_wifi_unlisted">这台电视的 Wi-Fi 由设置向导保存，而我们还不够了解这台电视，无法安全关闭向导。若向导保持开启，新主屏幕可能导致电视崩溃，因此设置时没有改动它。</string>
+    <string name="home_not_on_tv_wizard_wifi_unknown">我们无法确认这台电视的 Wi-Fi 由谁保存。新主屏幕需要关闭设置向导，那可能丢失 Wi-Fi，因此设置时没有改动主屏幕。</string>
+    <string name="home_not_on_tv_casting">在这台 Google 设备上，新主屏幕需要关闭设置向导，而关闭后每次重启手机投屏都会失效。因此设置时没有改动主屏幕。</string>
+    <string name="home_not_on_tv_boot_loop">在这类电视上，设置向导会在每次重启后重新出现，而关闭电视自带的主屏幕可能导致电视无法启动。因此设置时没有改动主屏幕。</string>
+    <string name="home_not_on_tv_remote_buttons">在这台电视上，遥控器的应用按钮只能通过其自带主屏幕工作，因此设置未改动主屏幕。</string>
+    <string name="home_not_on_tv_wizard_stays_on">我们还不够了解这台电视，无法安全关闭其设置向导；若向导保持开启且电视自带主屏幕被关闭，电视可能会崩溃。因此设置时没有改动主屏幕。</string>
+    <string name="home_not_on_tv_home_changed">这台电视的主屏幕已被其他应用或此前的更改改动过，所以设置时保持原样，没有添加我们的主屏幕。清理效果不受影响。</string>
+    <string name="home_not_on_tv_earlier">上次运行设置时未改动主屏幕，但此后本应用已更新，现在可能会添加新主屏幕。</string>
+    <string name="home_not_on_tv_other_home">这台电视上已安装了另一个主屏幕应用，因此设置未改动主屏幕。</string>
+    <string name="home_not_on_tv_next_other_home">要使用新主屏幕，请卸载该应用，然后重新运行设置。或通过“反馈问题”告诉我们。</string>
+    <string name="home_not_on_tv_vendor_home">在这台电视上，某个系统服务也会响应 Home 键。曾有一台此类电视在更换主屏幕后无法启动，因此设置未改动主屏幕。</string>
+    <string name="home_not_on_tv_patchwall_feeds">PatchWall 已开启，而 Mi TV+ 或其网页内容已关闭。曾有一台此类电视在更换主屏幕后无法启动，因此设置未改动主屏幕。</string>
+    <string name="home_not_on_tv_next_patchwall_feeds">要使用新主屏幕，请重新运行设置，并在“自定义”中关闭 PatchWall。</string>
+    <string name="home_not_on_tv_none">新主屏幕当前未安装在这台电视上。</string>
+    <string name="home_not_on_tv_next_wifi">要解决这个问题，请在电视“设置”中忘记 Wi-Fi 网络并重新添加，或使用网线连接。然后重新运行设置。</string>
+    <string name="home_not_on_tv_next_check">重新运行设置会再检查一次。</string>
+    <string name="home_not_on_tv_next_home_changed">如果你想要新主屏幕，请在电视设置中把自带主屏幕重新设为主屏幕，然后再次运行设置。</string>
+    <string name="home_not_on_tv_next_setup">重新运行设置以添加它。</string>
+    <string name="home_not_on_tv_next_list">要解决这一点，需要为这台电视制作一份列表。把它的报告发给我们，我们会制作；后续版本可能就能提供新主屏幕。</string>
+    <string name="home_run_setup_again">重新运行设置</string>
+    <string name="home_help_add_tv">帮助添加这台电视</string>
+    <string name="home_report">反馈问题</string>
+    <string name="home_tv_now_title">这是你电视当前的状态</string>
+    <string name="home_tv_now_cd">电视当前显示的内容</string>
+    <string name="home_tv_now_again">不正确？重新发送</string>
+    <string name="home_installed_lead">新主屏幕已安装但未启用。当前由电视自带的主屏幕接管。</string>
+    <string name="home_installed_body">再次尝试切换会重新运行设置，并在电视上与你一起检查主屏幕。</string>
+    <string name="home_installed_rows_note">启用新主屏幕后显示。</string>
+    <string name="home_try_switch_again">再次尝试切换</string>
+    <string name="home_by_design">这是设计如此，并非故障：设置根据电视的实际情况做出了判断。上文列出了可能改变它的因素。如果此后电视发生了变化，仍可通过“反馈问题”联系我们。</string>
+    <string name="home_tv_list">查看哪些电视可获得新主屏幕</string>
+    <string name="home_report_sent">你已于 {date} 发送了这台电视的报告。有进展时我们会在你的问题中发布。你可以再次发送。</string>
+    <string name="home_fire_tv_name">Fire TV</string>
+    <string name="home_tv_changes_note">在电视本身上所做的更改（如每行磁贴数或动画效果）会一直生效，直到你在这里更改主屏幕。在电视上更改的停靠栏不会显示在上方：新的外观会保留它，而在此保存不同的停靠栏会替换它。在电视上从主屏幕移除的应用会保持移除。</string>
+    <string name="home_row_look_summary_picture">{style}（{picture}）</string>
+    <string name="home_row_look_summary_photo">{style}（使用你的照片）</string>
+    <string name="home_row_look_summary_none">{style}，无图片</string>
+    <string name="home_row_look_columns">{count, plural, other {每行 # 个应用}}</string>
+    <string name="home_row_look_sending">发送中…</string>
+    <string name="home_look_failed">外观未能发送到电视。</string>
+    <string name="home_look_failed_open">打开外观</string>
+    <string name="home_row_update">更新主屏幕</string>
+    <string name="home_row_update_note">版本 {version} 已就绪。你的停靠栏和外观保持不变。</string>
+    <string name="home_update_preview_title">更新主屏幕？</string>
+    <string name="home_update_preview_body">我们会将版本 {version} 安装到电视上现有的版本之上。停靠栏、外观和卡片回答都会保留。如果它现在是电视的主屏幕，会重启一次。</string>
+    <string name="home_update_confirm">更新</string>
+    <string name="home_update_done">主屏幕已是最新：版本 {version}。</string>
+    <string name="home_stock_preview_title">使用电视自带的主屏幕？</string>
+    <string name="home_stock_preview_body">我们会重新开启电视自带的主屏幕并将其设为主屏幕。新主屏幕仍会保持安装。</string>
+    <string name="home_stock_confirm">使用电视自带的</string>
+    <string name="home_stock_working">正在恢复电视自带的主屏幕…</string>
+    <string name="home_stock_done">电视自带的主屏幕已恢复。我们的仍保持安装。</string>
+    <string name="theme_default">默认</string>
+    <string name="home_look_ended_banner">{picture} 已结束。要把之前的图片恢复到电视上吗？</string>
+    <string name="home_look_ended_restore">恢复</string>
+    <string name="dock_title">你的停靠栏</string>
+    <string name="dock_body">底部最多 {count, spellout} 个。按住应用的圆点拖动即可调整顺序。</string>
+    <string name="dock_waiting">{count, plural, other {# 个应用}}留在网格中，直到你在“外观”中选择每行更多的应用。</string>
+    <string name="helper_card_title">Home 键助手</string>
+    <string name="helper_card_on">Home 键通过一个小型助手打开新主屏幕。电视自带主屏幕保持开启，因此投屏仍可正常使用。</string>
+    <string name="helper_card_off_by_tv">电视已关闭该助手（可能是重启或清理应用所致）。重新运行设置即可再次打开。</string>
+    <string name="helper_card_no_redirect">助手已开启，但电视上的外观设置未指定电视的主屏幕，因此它不起作用。请关闭它，或重新运行设置。</string>
+    <string name="helper_card_redirect_only">新主屏幕已为助手配置好，但助手处于关闭状态。重新运行设置即可再次打开。</string>
+    <string name="helper_card_escape">在电视上：设置 &gt; 无障碍 &gt; Home 键也可将其关闭。</string>
+    <string name="helper_card_apps_only">Google TV 会一直在后台运行。其“仅应用”模式可让它安静下来，但同时会关闭搜索和语音助手；你可以在电视设置中重新打开。</string>
+    <string name="helper_card_switch_off">关闭</string>
+
+</resources>
